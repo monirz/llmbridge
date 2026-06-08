@@ -30,6 +30,7 @@ func main() {
 	http.HandleFunc("/chat", h.Chat)
 	http.HandleFunc("/reset", h.Reset)
 	http.HandleFunc("/config", h.Config)
+	http.HandleFunc("/topup", h.Topup)
 
 	log.Printf("LLMBridge running at http://localhost%s  (model: %s)", listenAddr, cfg.DefaultModel)
 	log.Fatal(http.ListenAndServe(listenAddr, nil))

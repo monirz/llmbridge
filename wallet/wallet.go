@@ -32,6 +32,19 @@ func (w *Wallet) Debit(cost float64, entry Entry) (float64, []Entry) {
 	return w.balance, h
 }
 
+func (w *Wallet) Topup(amount float64) float64 {
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	w.balance += amount
+	return w.balance
+}
+
+func (w *Wallet) Balance() float64 {
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	return w.balance
+}
+
 func (w *Wallet) Reset(initial float64) {
 	w.mu.Lock()
 	defer w.mu.Unlock()
